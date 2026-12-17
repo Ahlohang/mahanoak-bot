@@ -15,8 +15,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: 라이브러리 설치
-        run: pip install requests curl_cffi
+      - name: 라이브러리 및 브라우저 설치
+        run: |
+          pip install requests playwright
+          playwright install chromium
 
       - name: 재고 확인 실행
         env:
